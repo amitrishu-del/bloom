@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bloom — a calm focus timer for iPhone</title>
-<meta name="description" content="Bloom is a calm focus timer for iPhone. A lotus opens as you work, closes while you rest, and every finished session leaves a lily pad on the pond.">
+<meta name="description" content="Bloom is a calm focus timer for iPhone and iPhone Duo. A lotus opens as you work, closes while you rest, and every finished session leaves a lily pad on the pond.">
 <meta name="theme-color" content="#f6f4f1" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0b161c" media="(prefers-color-scheme: dark)">
 <link rel="icon" type="image/png" href="assets/favicon-64.png">
@@ -37,13 +37,19 @@
           you rest, and every finished session leaves a lily pad on the pond.</p>
         <!-- No country code in the link, so visitors land in their own country's store. -->
         <a class="store" href="https://apps.apple.com/app/bloom-pomodoro/id6816333413">Download <small>on the App Store</small></a>
-        <p class="facts">Free · Bloom Pro optional · iPhone · iOS 17 or later · No account needed</p>
+        <p class="facts">Free · Bloom Pro optional · iPhone and iPhone Duo · iOS 17 or later · No account needed</p>
       </div>
-      <picture class="phone">
-        <source srcset="assets/dark-1-hero.jpg" media="(prefers-color-scheme: dark)">
-        <img src="assets/light-1-hero.jpg" width="600" height="1304"
-             alt="Bloom's timer: a pink lotus half open above a small pond inside a gold progress ring, with 09:30 left.">
-      </picture>
+      <!-- The App Store preview: real app footage. Plays muted on a loop; the button turns the piano on. -->
+      <div class="film">
+       <div class="phone">
+        <video id="film" autoplay muted loop playsinline preload="metadata" width="600" height="1300"
+               poster="assets/bloom-video-poster.jpg"
+               aria-label="Bloom in use: a focus session starts, the lotus opens to full bloom, then a breathing break and the garden.">
+          <source src="assets/bloom-video.mp4" type="video/mp4">
+        </video>
+       </div>
+       <button class="sound" type="button" aria-pressed="false">Sound on</button>
+      </div>
     </div>
   </div>
 
@@ -96,6 +102,21 @@
           <svg class="mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
           <h3>Day and night</h3>
           <p>Follows your phone's light or dark setting, and supports larger text and Reduce Motion.</p>
+        </div>
+        <div class="feature">
+          <svg class="mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="8" height="14" rx="1.8"/><rect x="13" y="5" width="8" height="14" rx="1.8"/></svg>
+          <h3>Made for iPhone Duo</h3>
+          <p>Unfold it and the pond opens out, with the flower on one side and everything else beside it.</p>
+        </div>
+        <div class="feature">
+          <svg class="mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 18c2-6 5-9 14-12"/><path d="M5 18c4 0 8-1 10-4"/></svg>
+          <h3>A line to begin on</h3>
+          <p>Each new session opens with a short, quiet thought under the time, then gets out of the way.</p>
+        </div>
+        <div class="feature">
+          <svg class="mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M10 9v6M14 9v6"/></svg>
+          <h3>Focus that waits</h3>
+          <p>Peek at a break mid-session and your focus is kept, paused, until you actually start the break.</p>
         </div>
       </div>
     </div>
@@ -215,5 +236,22 @@
   </div>
 </footer>
 
+<script>
+  // Hero film: muted loop by default. The button turns the piano on and off.
+  // With Reduce Motion on, it waits on the poster until the visitor presses play.
+  (function () {
+    var v = document.getElementById('film'), b = document.querySelector('.film .sound');
+    if (!v || !b) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      v.removeAttribute('autoplay'); v.pause(); v.controls = true; b.hidden = true; return;
+    }
+    b.addEventListener('click', function () {
+      v.muted = !v.muted;
+      if (!v.muted) { v.currentTime = 0; v.play(); }
+      b.textContent = v.muted ? 'Sound on' : 'Sound off';
+      b.setAttribute('aria-pressed', String(!v.muted));
+    });
+  })();
+</script>
 </body>
 </html>
