@@ -11,7 +11,10 @@
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <meta property="og:title" content="Bloom — a calm focus timer">
 <meta property="og:description" content="A lotus opens as you work, closes while you rest, and every finished session leaves a lily pad on the pond.">
-<meta property="og:image" content="assets/share-card.png">
+<meta property="og:image" content="https://amitrishu-del.github.io/bloom/assets/share-card-3d.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -31,7 +34,12 @@
 <main>
   <!-- Hero: a 3D lotus on a dusk pond (Nano Banana), always dark, in both themes. -->
   <div class="hero">
-    <img class="hero-art" src="assets/hero-pond.webp" width="1344" height="756" alt="" fetchpriority="high">
+    <!-- The picture shows at once; the live 3D lotus (assets/lotus3d.js) fades in over it when it's ready,
+         and opens as you scroll. Phones that can't draw 3D keep the picture. -->
+    <div class="hero-stage">
+      <img class="hero-art" src="assets/hero-pond.webp" width="1344" height="756" alt="" fetchpriority="high">
+      <canvas class="hero-3d" aria-hidden="true"></canvas>
+    </div>
     <div class="wrap">
       <div class="copy">
         <h1>Work a while. Watch something open.</h1>
@@ -252,6 +260,36 @@
   </div>
 </footer>
 
+<script type="module">
+  // Hero: swap the picture for the live 3D lotus once the page has loaded. It starts as a bud,
+  // opens part way on its own, then opens fully as the visitor scrolls past the hero.
+  const hero = document.querySelector('.hero'), canvas = hero.querySelector('.hero-3d');
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const gl = (() => { try { return !!document.createElement('canvas').getContext('webgl2'); } catch { return false; } })();
+  if (gl && !(navigator.connection && navigator.connection.saveData)) {
+    const go = async () => {
+      const { mount } = await import('./assets/lotus3d.js');
+      const narrow = () => innerWidth <= 820;
+      const t0 = performance.now();
+      const smooth = x => x <= 0 ? 0 : x >= 1 ? 1 : x * x * (3 - 2 * x);
+      const lotus = mount(canvas, {
+        still,
+        layout: () => narrow() ? { fov: 34, dist: 4.4, shift: 0 } : { fov: 30, dist: 4.9, shift: 0.22 },
+        getOpen: () => {
+          if (still) return 1;
+          const intro = 0.08 + 0.37 * smooth((performance.now() - t0) / 4000);
+          const p = smooth(scrollY / (hero.offsetHeight * 0.3));
+          return intro + (1 - intro) * p;
+        },
+      });
+      lotus.frame(); hero.classList.add('is-3d');
+      addEventListener('resize', () => { lotus.resize(); if (still) lotus.frame(); });
+      if (still) return;
+      new IntersectionObserver(([e]) => e.isIntersecting ? lotus.start() : lotus.stop()).observe(hero);
+    };
+    if (document.readyState === 'complete') go(); else addEventListener('load', go);
+  }
+</script>
 <script>
   // Hero film: muted loop by default. The button turns the piano on and off.
   // With Reduce Motion on, it waits on the poster until the visitor presses play.

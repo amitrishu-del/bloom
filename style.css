@@ -65,6 +65,10 @@ a { color: var(--rose); }
   position: relative; overflow: hidden;
   background: #0e2028; color: #f3f1ec;
 }
+.hero-stage { position: absolute; inset: 0; }
+.hero-3d { position: absolute; inset: 0; width: 100%; height: 100%; display: block; opacity: 0; transition: opacity 1.4s ease; }
+.hero.is-3d .hero-3d { opacity: 1; }
+.hero.is-3d .hero-art { animation: none; }
 .hero-art {
   position: absolute; inset: 0; width: 100%; height: 100%;
   object-fit: cover; object-position: 75% 50%;
@@ -178,11 +182,11 @@ footer p { margin: 0 0 8px; max-width: 760px; }
   /* Words on the water first, then the lotus below them, fading in from the same colour. */
   .hero { display: flex; flex-direction: column-reverse; background: #13232c; }
   .hero::after { display: none; }
-  .hero-art {
-    position: static; height: auto; aspect-ratio: 5 / 4; object-position: 76% 55%; animation: none;
+  .hero-stage {
+    position: relative; aspect-ratio: 5 / 4; margin-top: -60px;
     -webkit-mask-image: linear-gradient(transparent, #000 30%); mask-image: linear-gradient(transparent, #000 30%);
-    margin-top: -60px;
   }
+  .hero-art { object-position: 76% 55%; animation: none; }
   .hero .wrap { min-height: 0; justify-content: center; padding-top: 40px; padding-bottom: 0; text-align: center; }
   .hero p.lede { margin-left: auto; margin-right: auto; }
   .watch { grid-template-columns: 1fr; gap: 32px; text-align: center; }
